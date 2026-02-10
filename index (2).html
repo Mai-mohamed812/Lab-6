@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Lab 6 - OOP with Constructor Functions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-cogs"></i> JavaScript Lab 6 - Object-Oriented Programming</h1>
+            <p class="subtitle">Constructor Functions, Prototypes, Static Methods, Getters & Setters</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Exercise 1: Rectangle Constructor -->
+            <section class="exercise-card" id="rectangle-exercise">
+                <div class="card-header">
+                    <h2><i class="fas fa-shapes"></i> Exercise 1: Rectangle Constructor</h2>
+                    <span class="status" id="rectangle-status">Ready</span>
+                </div>
+                <div class="card-content">
+                    <div class="theory-section">
+                        <h3><i class="fas fa-book"></i> Theory</h3>
+                        <p>This exercise demonstrates constructor functions, instance methods via prototypes, and static methods.</p>
+                        <div class="code-snippet">
+                            <code>
+                                function Rectangle(width, height) {<br>
+                                &nbsp;&nbsp;this.width = width;<br>
+                                &nbsp;&nbsp;this.height = height;<br>
+                                }<br>
+                                <br>
+                                // Instance method on prototype<br>
+                                Rectangle.prototype.getArea = function() {<br>
+                                &nbsp;&nbsp;return this.width * this.height;<br>
+                                };<br>
+                                <br>
+                                // Static method on constructor<br>
+                                Rectangle.isSquare = function(rectangle) {<br>
+                                &nbsp;&nbsp;return rectangle.width === rectangle.height;<br>
+                                };
+                            </code>
+                        </div>
+                    </div>
+
+                    <div class="controls-section">
+                        <h3><i class="fas fa-sliders-h"></i> Controls</h3>
+                        <div class="controls-grid">
+                            <div class="control-group">
+                                <label for="rect-width">Width:</label>
+                                <input type="number" id="rect-width" min="1" max="100" value="10">
+                            </div>
+                            <div class="control-group">
+                                <label for="rect-height">Height:</label>
+                                <input type="number" id="rect-height" min="1" max="100" value="5">
+                            </div>
+                            <div class="button-group">
+                                <button id="create-rectangle-btn" class="btn btn-primary">
+                                    <i class="fas fa-plus-circle"></i> Create Rectangle
+                                </button>
+                                <button id="clear-rectangles-btn" class="btn btn-secondary">
+                                    <i class="fas fa-trash"></i> Clear All
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="output-section">
+                        <h3><i class="fas fa-list"></i> Rectangles Created</h3>
+                        <div class="rectangles-container" id="rectangles-container">
+                            <div class="placeholder">
+                                <i class="fas fa-shapes"></i>
+                                <p>No rectangles created yet. Use the controls above to create rectangles.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="visual-section">
+                        <h3><i class="fas fa-eye"></i> Visual Representation</h3>
+                        <div class="visualization" id="rectangle-visualization">
+                            <div class="placeholder">
+                                <i class="fas fa-chart-bar"></i>
+                                <p>Rectangle visualization will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercise 2: Bank Account Constructor -->
+            <section class="exercise-card" id="bank-exercise">
+                <div class="card-header">
+                    <h2><i class="fas fa-university"></i> Exercise 2: Bank Account Constructor</h2>
+                    <span class="status" id="bank-status">Ready</span>
+                </div>
+                <div class="card-content">
+                    <div class="theory-section">
+                        <h3><i class="fas fa-book"></i> Theory</h3>
+                        <p>This exercise demonstrates constructor functions with instance methods, static methods, and getters/setters for encapsulation.</p>
+                        <div class="code-snippet">
+                            <code>
+                                function BankAccount(accountNumber, balance) {<br>
+                                &nbsp;&nbsp;// Private properties using underscore convention<br>
+                                &nbsp;&nbsp;this._accountNumber = accountNumber;<br>
+                                &nbsp;&nbsp;this._balance = balance;<br>
+                                }<br>
+                                <br>
+                                // Getters and Setters<br>
+                                Object.defineProperty(BankAccount.prototype, 'balance', {<br>
+                                &nbsp;&nbsp;get: function() { return this._balance; },<br>
+                                &nbsp;&nbsp;set: function(value) { if(value >= 0) this._balance = value; }<br>
+                                });<br>
+                                <br>
+                                // Instance method<br>
+                                BankAccount.prototype.deposit = function(amount) {<br>
+                                &nbsp;&nbsp;this.balance += amount;<br>
+                                };<br>
+                                <br>
+                                // Static method<br>
+                                BankAccount.transferFunds = function(from, to, amount) {<br>
+                                &nbsp;&nbsp;if(from.balance >= amount) {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;from.balance -= amount;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;to.balance += amount;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;return true;<br>
+                                &nbsp;&nbsp;}<br>
+                                &nbsp;&nbsp;return false;<br>
+                                };
+                            </code>
+                        </div>
+                    </div>
+
+                    <div class="controls-section">
+                        <h3><i class="fas fa-sliders-h"></i> Account Management</h3>
+                        <div class="account-controls">
+                            <div class="account-creation">
+                                <h4><i class="fas fa-user-plus"></i> Create Accounts</h4>
+                                <div class="controls-grid">
+                                    <div class="control-group">
+                                        <label for="account-name">Account Name:</label>
+                                        <input type="text" id="account-name" placeholder="e.g., John's Account">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="initial-balance">Initial Balance ($):</label>
+                                        <input type="number" id="initial-balance" min="0" max="100000" value="1000" step="100">
+                                    </div>
+                                    <div class="button-group">
+                                        <button id="create-account-btn" class="btn btn-primary">
+                                            <i class="fas fa-plus-circle"></i> Create Account
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="account-operations">
+                                <h4><i class="fas fa-exchange-alt"></i> Account Operations</h4>
+                                <div class="controls-grid">
+                                    <div class="control-group">
+                                        <label for="from-account">From Account:</label>
+                                        <select id="from-account">
+                                            <option value="">Select an account</option>
+                                        </select>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="to-account">To Account:</label>
+                                        <select id="to-account">
+                                            <option value="">Select an account</option>
+                                        </select>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="transfer-amount">Amount ($):</label>
+                                        <input type="number" id="transfer-amount" min="1" max="10000" value="100" step="10">
+                                    </div>
+                                    <div class="button-group">
+                                        <button id="deposit-btn" class="btn btn-success">
+                                            <i class="fas fa-money-bill-wave"></i> Deposit
+                                        </button>
+                                        <button id="transfer-btn" class="btn btn-info">
+                                            <i class="fas fa-exchange-alt"></i> Transfer Funds
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="output-section">
+                        <h3><i class="fas fa-list"></i> Bank Accounts</h3>
+                        <div class="accounts-container" id="accounts-container">
+                            <div class="placeholder">
+                                <i class="fas fa-university"></i>
+                                <p>No bank accounts created yet. Create accounts to get started.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="transaction-history">
+                        <h3><i class="fas fa-history"></i> Transaction History</h3>
+                        <div class="transactions-list" id="transactions-list">
+                            <div class="placeholder">
+                                <i class="fas fa-file-invoice"></i>
+                                <p>No transactions yet. Perform deposits or transfers to see history.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comparison Section -->
+            <section class="exercise-card" id="comparison-exercise">
+                <div class="card-header">
+                    <h2><i class="fas fa-balance-scale"></i> Key Concepts Comparison</h2>
+                </div>
+                <div class="card-content">
+                    <div class="comparison-grid">
+                        <div class="comparison-item">
+                            <h3><i class="fas fa-cube"></i> Instance Methods</h3>
+                            <ul>
+                                <li>Defined on the prototype</li>
+                                <li>Accessible to all instances</li>
+                                <li>Can access instance properties using <code>this</code></li>
+                                <li>Memory efficient (shared across instances)</li>
+                            </ul>
+                        </div>
+                        <div class="comparison-item">
+                            <h3><i class="fas fa-cubes"></i> Static Methods</h3>
+                            <ul>
+                                <li>Defined on the constructor function itself</li>
+                                <li>Cannot access instance properties</li>
+                                <li>Called on the constructor, not instances</li>
+                                <li>Useful for utility functions</li>
+                            </ul>
+                        </div>
+                        <div class="comparison-item">
+                            <h3><i class="fas fa-lock"></i> Getters & Setters</h3>
+                            <ul>
+                                <li>Provide controlled access to properties</li>
+                                <li>Can add validation logic</li>
+                                <li>Maintain encapsulation</li>
+                                <li>Syntax looks like property access</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>JavaScript Lab 6 - Constructor Functions & Object-Oriented Programming</p>
+            <p>Demonstrating Prototypes, Static Methods, and Getters/Setters</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
